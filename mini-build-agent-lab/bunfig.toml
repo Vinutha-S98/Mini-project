@@ -1,0 +1,6 @@
+# bunfig.toml is Bun's config file.
+# We keep it tiny on purpose for this beginner lab.
+
+[install]
+# Use Bun's default lockfile behavior and a frozen install in CI-like flows.
+frozenLockfile = false

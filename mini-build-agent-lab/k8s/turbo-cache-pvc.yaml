@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: turbo-cache-pvc
+spec:
+  accessModes:
+    # ReadWriteOnce means one node can mount this PVC as read/write.
+    - ReadWriteOnce
+  resources:
+    requests:
+      # Small size is enough for this learning lab.
+      storage: 1Gi
