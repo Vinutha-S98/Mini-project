@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mini-build-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mini-build-agent
+  template:
+    metadata:
+      labels:
+        app: mini-build-agent
+    spec:
+      containers:
+        - name: agent
+          # Replace this image with your own registry/image:tag after building/pushing.
+          image: your-registry/mini-build-agent-lab:latest
+          imagePullPolicy: IfNotPresent
+
+          # Keep the pod alive so you can exec into it and run scripts manually.
+          command: ["bash", "-lc", "sleep infinity"]
+
+          env:
+            # Bun package cache location.
+            - name: BUN_INSTALL_CACHE_DIR
+              value: /cache/bun
+            # Turbo build cache location.
+            - name: TURBO_CACHE_DIR
+              value: /cache/turbo
+
+          volumeMounts:
+            # Mount PVC for Bun cache persistence.
+            - name: bun-cache
+              mountPath: /cache/bun
+            # Mount PVC for Turbo cache persistence.
+            - name: turbo-cache
+              mountPath: /cache/turbo
+      volumes:
+        # Connect volume names to existing PVCs.
+        - name: bun-cache
+          persistentVolumeClaim:
+            claimName: bun-cache-pvc
+        - name: turbo-cache
+          persistentVolumeClaim:
+            claimName: turbo-cache-pvc

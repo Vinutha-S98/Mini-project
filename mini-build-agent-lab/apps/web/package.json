@@ -1,0 +1,8 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist && cp src/index.js dist/index.js && echo \"Built at $(date -u +%Y-%m-%dT%H:%M:%SZ)\" > dist/build-info.txt"
+  }
+}
